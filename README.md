@@ -89,10 +89,3 @@ Open the local URL displayed by Streamlit.
 python -m unittest discover -s tests -v
 ```
 
-## Application Screenshot
-
-Place an actual screenshot of the running application here after launching it:
-
-```text
-![StudyBuddy application](screenshots/studybuddy-v0.1.png)
-```
