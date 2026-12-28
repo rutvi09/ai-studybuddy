@@ -9,6 +9,7 @@ Club × Codebasics "14 Days of AI Agents" challenge.
 - Conversational AI chat with session history
 - Study topic explanations using the existing Day 04 `study_chain`
 - Five-card flashcard generation using the existing Day 05 `make_flashcards`
+- PDF and text document loading with beginner-friendly note summaries
 - Clear chat and loading/error states
 - Dark navy, purple, and electric-blue Streamlit interface
 - Groq or Ollama provider support through `studybuddy.llm`
@@ -31,6 +32,7 @@ ai-studybuddy/
 │   ├── llm.py
 │   ├── chat.py
 │   ├── chains.py
+│   ├── loaders.py
 │   └── schemas.py
 ├── day04/
 │   └── chains.py
@@ -81,6 +83,8 @@ Open the local URL displayed by Streamlit.
 - **Chat:** type a question in the chat box.
 - **Explain:** enter a topic in the sidebar and select "Explain topic".
 - **Flashcards:** enter a topic and select "Generate flashcards".
+- **Summarise notes:** add PDF or TXT files to `data/` and select
+  "📄 Summarise My Notes".
 - **Clear Chat:** remove the current chat and reset the conversation persona.
 
 ## Tests
@@ -89,3 +93,9 @@ Open the local URL displayed by Streamlit.
 python -m unittest discover -s tests -v
 ```
 
+Run the Day 08 loader and summarisation comparison with a configured model and
+an internet connection:
+
+```powershell
+python -m daily.day08_loaders
+```

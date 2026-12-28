@@ -1,7 +1,13 @@
+from pathlib import Path
+
 import streamlit as st
 from langchain_core.messages import AIMessage, HumanMessage
 
 from studybuddy.chat import create_initial_history
+from studybuddy.chains import summarise_chain
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 
 st.set_page_config(
@@ -58,6 +64,14 @@ def initialize_session_state() -> None:
         st.session_state.display_messages = []
     if "generated_flashcards" not in st.session_state:
         st.session_state.generated_flashcards = []
+    if "note_summary" not in st.session_state:
+        st.session_state.note_summary = None
+    if "note_summary_files" not in st.session_state:
+        st.session_state.note_summary_files = []
+    if "note_summary_document_count" not in st.session_state:
+        st.session_state.note_summary_document_count = 0
+    if "note_summary_message" not in st.session_state:
+        st.session_state.note_summary_message = None
 
 
 def add_langchain_exchange(user_text: str, assistant_text: str) -> None:
@@ -85,6 +99,10 @@ with st.sidebar:
     topic = st.text_input("Study topic", placeholder="e.g. Python functions")
     explain_clicked = st.button("Explain topic", use_container_width=True)
     flashcards_clicked = st.button("Generate flashcards", use_container_width=True)
+    summarise_clicked = st.button(
+        "📄 Summarise My Notes",
+        use_container_width=True,
+    )
     clear_clicked = st.button("Clear chat", use_container_width=True)
 
     st.divider()
@@ -171,6 +189,55 @@ if flashcards_clicked:
                 )
         except Exception as exc:
             st.error(f"I could not generate flashcards. {exc}")
+
+if summarise_clicked:
+    st.session_state.note_summary = None
+    st.session_state.note_summary_files = []
+    st.session_state.note_summary_document_count = 0
+    st.session_state.note_summary_message = None
+
+    try:
+        from studybuddy.loaders import load_all
+
+        with st.spinner("Loading and summarising your notes..."):
+            documents = load_all(PROJECT_ROOT / "data")
+            if not documents:
+                st.session_state.note_summary_message = (
+                    "No PDF or TXT documents were found in the data folder. "
+                    "Add a supported file and try again."
+                )
+            else:
+                st.session_state.note_summary_files = sorted(
+                    {
+                        document.metadata.get("file_name", "Unknown file")
+                        for document in documents
+                    }
+                )
+                st.session_state.note_summary_document_count = len(documents)
+                combined_content = "\n\n".join(
+                    f"Source: {document.metadata.get('file_name', 'Unknown file')}\n"
+                    f"{document.page_content}"
+                    for document in documents
+                )
+                st.session_state.note_summary = summarise_chain(combined_content)
+    except Exception as exc:
+        st.session_state.note_summary_message = (
+            f"I could not load or summarise your notes. Details: {exc}"
+        )
+
+if st.session_state.note_summary_message:
+    st.warning(st.session_state.note_summary_message)
+
+if st.session_state.note_summary:
+    st.markdown("### Your notes summary")
+    st.caption(
+        f"Loaded {st.session_state.note_summary_document_count} document(s) "
+        f"from {len(st.session_state.note_summary_files)} file(s)."
+    )
+    st.markdown(
+        "**Files:** " + ", ".join(st.session_state.note_summary_files)
+    )
+    st.markdown(st.session_state.note_summary)
 
 if st.session_state.generated_flashcards:
     st.markdown("### Study flashcards")

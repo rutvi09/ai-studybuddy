@@ -1,0 +1,154 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 989 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(StudyBuddy Notes: Document Summarisation \(Page 1\)) Tj
+T*
+(A study agent is a software helper that can organize information for a learner. It can) Tj
+T*
+(receive a question, inspect learning material, and prepare a useful response. A good) Tj
+T*
+(study agent should explain ideas clearly and stay focused on the student's goal.) Tj
+T*
+() Tj
+T*
+(A workflow is a set of steps chosen in advance. For example, an agent can load a) Tj
+T*
+(document, divide it into sections, summarize each section, and combine those smaller) Tj
+T*
+(summaries. Each step has a clear job, so the learner can understand how the result was) Tj
+T*
+(made.) Tj
+T*
+() Tj
+T*
+(A language model does not automatically know which parts of a document matter to a) Tj
+T*
+(student. The application supplies relevant text in the prompt. Clear instructions can) Tj
+T*
+(ask the model to use simple language, preserve important details, and avoid adding) Tj
+T*
+(unsupported facts.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 973 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(StudyBuddy Notes: Document Summarisation \(Page 2\)) Tj
+T*
+(A document loader turns a source such as a PDF or text file into LangChain Document) Tj
+T*
+(objects. Each Document has page_content, which contains readable text, and metadata,) Tj
+T*
+(which describes where that text came from. A PDF loader often returns one Document for) Tj
+T*
+(each page.) Tj
+T*
+() Tj
+T*
+(Metadata can include a source filename and a page number. It helps an application show) Tj
+T*
+(which file was used and lets a learner connect a summary to its source. Metadata is) Tj
+T*
+(separate from the main page_content and can be inspected without changing the text.) Tj
+T*
+() Tj
+T*
+(A model has a context window, which limits how much input and output it can handle at) Tj
+T*
+(once. Sending a very long document in one prompt can exceed that limit. The application) Tj
+T*
+(should prepare the text carefully rather than assume that every file is short.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 9 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1018 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+13 TL
+(StudyBuddy Notes: Document Summarisation \(Page 3\)) Tj
+T*
+(Stuff summarization places all of a short document's text into one prompt and asks the) Tj
+T*
+(model for a summary. It is straightforward and can preserve the connections between) Tj
+T*
+(nearby ideas. It is useful when the document comfortably fits the model's context) Tj
+T*
+(window.) Tj
+T*
+() Tj
+T*
+(Map-reduce summarization first splits a long document into chunks. The map step) Tj
+T*
+(summarizes each chunk separately. The reduce step combines those smaller summaries into) Tj
+T*
+(one overview. If the combined summaries are still long, the application can reduce them) Tj
+T*
+(in groups before creating the final summary.) Tj
+T*
+() Tj
+T*
+(Map-reduce can process more text than a single prompt, but the chunk summaries may lose) Tj
+T*
+(small details or context between sections. A learner should compare the final summary) Tj
+T*
+(with the original document when exact wording or every detail is important.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000253 00000 n 
+0000001293 00000 n 
+0000001419 00000 n 
+0000002443 00000 n 
+0000002569 00000 n 
+0000003639 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+3709
+%%EOF

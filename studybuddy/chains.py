@@ -1,7 +1,30 @@
+from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
 from studybuddy.llm import get_llm
 from studybuddy.schemas import FlashcardSet, QuizSet
+
+
+summarise_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You are a friendly study tutor. Summarise the supplied notes in simple, "
+            "beginner-friendly language. Keep the important ideas, avoid adding facts "
+            "that are not in the notes, and use short paragraphs or bullets.",
+        ),
+        ("human", "Summarise these notes:\n\n{document_content}"),
+    ]
+)
+
+
+def summarise_chain(document_content: str) -> str:
+    """Summarise document text with the language model configured for StudyBuddy."""
+    if not document_content.strip():
+        raise ValueError("Document content must not be empty.")
+
+    chain = summarise_prompt | get_llm() | StrOutputParser()
+    return chain.invoke({"document_content": document_content.strip()})
 
 
 def make_flashcards(topic: str) -> FlashcardSet:
