@@ -72,6 +72,10 @@ def initialize_session_state() -> None:
         st.session_state.note_summary_document_count = 0
     if "note_summary_message" not in st.session_state:
         st.session_state.note_summary_message = None
+    if "rag_answer" not in st.session_state:
+        st.session_state.rag_answer = None
+    if "rag_sources" not in st.session_state:
+        st.session_state.rag_sources = []
 
 
 def add_langchain_exchange(user_text: str, assistant_text: str) -> None:
@@ -83,6 +87,8 @@ def clear_chat() -> None:
     st.session_state.chat_history = create_initial_history()
     st.session_state.display_messages = []
     st.session_state.generated_flashcards = []
+    st.session_state.rag_answer = None
+    st.session_state.rag_sources = []
     st.rerun()
 
 
@@ -103,12 +109,15 @@ with st.sidebar:
         "📄 Summarise My Notes",
         use_container_width=True,
     )
+    ask_notes_mode = st.toggle("Ask my notes", value=False)
     clear_clicked = st.button("Clear chat", use_container_width=True)
 
     st.divider()
     st.caption(
         "Chat with StudyBuddy, explain a topic, or turn it into five flashcards."
     )
+    if ask_notes_mode:
+        st.caption("RAG mode: answers will use retrieved study documents.")
 
 if clear_clicked:
     clear_chat()
@@ -259,12 +268,24 @@ if user_text:
     try:
         with st.chat_message("assistant"):
             with st.spinner("StudyBuddy is thinking..."):
-                from studybuddy.chat import chat
+                if ask_notes_mode:
+                    from studybuddy.rag import ask_notes
 
-                reply, st.session_state.chat_history = chat(
-                    st.session_state.chat_history,
-                    user_text,
-                )
+                    result = ask_notes(user_text)
+                    reply = result.answer
+                    st.session_state.rag_answer = reply
+                    st.session_state.rag_sources = result.sources
+                    if reply == "I don't know from these notes.":
+                        st.session_state.rag_answer = reply
+                else:
+                    from studybuddy.chat import chat
+
+                    reply, st.session_state.chat_history = chat(
+                        st.session_state.chat_history,
+                        user_text,
+                    )
+                    st.session_state.rag_answer = None
+                    st.session_state.rag_sources = []
             st.markdown(reply)
 
         st.session_state.display_messages.append(
@@ -280,3 +301,11 @@ if user_text:
         st.session_state.display_messages.append(
             {"role": "assistant", "content": error_message}
         )
+
+if st.session_state.rag_sources:
+    with st.expander("View Sources"):
+        for index, document in enumerate(st.session_state.rag_sources, start=1):
+            from studybuddy.rag import format_source
+
+            st.markdown(f"**Source {index}: {format_source(document)}**")
+            st.markdown(document.page_content)

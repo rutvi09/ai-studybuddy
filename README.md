@@ -1,12 +1,18 @@
 
 # AI StudyBuddy
 
+## StudyBuddy v0.2
+
+Day 11 adds retrieval-augmented answers from the project study documents, with
+retrieved source filenames and page metadata shown in the Streamlit interface.
+
 AI StudyBuddy is a beginner-friendly learning assistant built for the Indian Data
 Club × Codebasics "14 Days of AI Agents" challenge.
 
 ## Features
 
 - Conversational AI chat with session history
+- RAG answers for study documents with source citations
 - Study topic explanations using the existing Day 04 `study_chain`
 - Five-card flashcard generation using the existing Day 05 `make_flashcards`
 - PDF and text document loading with beginner-friendly note summaries
@@ -32,6 +38,8 @@ ai-studybuddy/
 │   ├── llm.py
 │   ├── chat.py
 │   ├── chains.py
+│   ├── rag.py
+│   ├── kb.py
 │   ├── loaders.py
 │   └── schemas.py
 ├── day04/
